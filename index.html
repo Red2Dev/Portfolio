@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steven Elorreaga | Developer Portfolio</title>
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap Icons via CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="header" id="header">
+    <div class="container header__inner">
+
+      <a href="#" class="logo" aria-label="Home">
+        <span>Steven Elorreaga</span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <ul class="nav__list">
+          <li><a href="#hero" class="nav__link" data-i18n="navHome">Home</a></li>
+          <li><a href="#about" class="nav__link" data-i18n="navAbout">About</a></li>
+          <li><a href="#stack" class="nav__link" data-i18n="navStack">Stack</a></li>
+          <li><a href="#projects" class="nav__link" data-i18n="navProjects">Projects</a></li>
+          <li><a href="#contact" class="nav__link" data-i18n="navContact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Language toggle -->
+      <button class="lang-toggle" id="langToggle" aria-label="Switch language">ES</button>
+      <!-- Hamburger (mobile) -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="container hero__inner">
+
+        <div class="wolf-hero" aria-hidden="true">
+          <img src="logo.png" alt="Wolf logo" class="wolf-hero__img" draggable="false" />
+        </div>
+
+        <div class="hero__content">
+          <p class="hero__greeting" data-i18n="heroGreeting">Hi, my name is</p>
+          <h1 class="hero__name">Steven Elorreaga</h1>
+          <h2 class="hero__title" data-i18n="heroTitle">I build things for the web.</h2>
+          <p class="hero__desc" data-i18n="heroDesc">
+            A developer focused on crafting clean,
+            accessible, and performant user experiences.
+          </p>
+          <a href="#projects" class="btn btn--primary" data-i18n="heroCta">See my work</a>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section about reveal" id="about">
+      <div class="container">
+        <h2 class="section__title" data-i18n="aboutTitle">About Me</h2>
+        <div class="about__grid">
+          <div class="about__text">
+            <p data-i18n="aboutText1">
+              I'm a self-taught developer passionate about building
+              beautiful, functional web experiences. I started with
+              HTML &amp; CSS and expanded into JavaScript, responsive
+              design, and modern tooling.
+            </p>
+            <p data-i18n="aboutText2">
+              When I'm not coding, you'll find me exploring design
+              systems, contributing to open-source projects, or
+              experimenting with creative front-end animations.
+            </p>
+          </div>
+          <!-- <div class="about__image">
+            <div class="about__image-frame">
+              <span class="about__image-placeholder">SE</span>
+            </div>
+          </div>-->
+        </div>
+      </div>
+    </section>
+
+    <section class="section stack reveal" id="stack">
+      <div class="container">
+        <h2 class="section__title" data-i18n="stackTitle">Stack</h2>
+
+
+        <div class="stack__group">
+          <h3 class="stack__subtitle" data-i18n="stackTechsTitle">Technologies</h3>
+          <div class="stack__grid">
+            <!-- HTML -->
+            <div class="stack-card">
+              <i class="bi bi-filetype-html stack-card__icon"></i>
+              <span class="stack-card__label" data-i18n="stackTech1">HTML</span>
+            </div>
+            <!-- CSS -->
+            <div class="stack-card">
+              <i class="bi bi-filetype-css stack-card__icon"></i>
+              <span class="stack-card__label" data-i18n="stackTech2">CSS</span>
+            </div>
+            <!-- JavaScript -->
+            <div class="stack-card">
+              <i class="bi bi-filetype-js stack-card__icon"></i>
+              <span class="stack-card__label" data-i18n="stackTech3">JavaScript</span>
+            </div>
+            <!-- Git -->
+            <div class="stack-card">
+              <i class="bi bi-git stack-card__icon"></i>
+              <span class="stack-card__label" data-i18n="stackTech4">Git</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tools -->
+        <div class="stack__group">
+          <h3 class="stack__subtitle" data-i18n="stackToolsTitle">Tools</h3>
+          <div class="stack__grid">
+            <div class="stack-card">
+              <i class="bi bi-code-square stack-card__icon"></i>
+              <span class="stack-card__label">VS Code</span>
+            </div>
+            <div class="stack-card">
+              <i class="bi bi-github stack-card__icon"></i>
+              <span class="stack-card__label">GitHub</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PROJECTS SECTION
+         ========================================================= -->
+    <section class="section projects reveal" id="projects">
+      <div class="container">
+        <h2 class="section__title" data-i18n="projectsTitle">Projects</h2>
+        <div class="projects__grid">
+
+          <article class="project-card">
+            <div class="project-card__thumb">
+              <span class="project-card__placeholder" data-i18n="projectPlaceholder">Project</span>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title" data-i18n="project1Title">Portfolio Site</h3>
+              <p class="project-card__desc" data-i18n="project1Desc">
+                The very site you're looking at — clean, accessible,
+                and built with a focus on performance and design.
+              </p>
+              <div class="project-card__tags">
+                <span>
+                  <svg class="tag-icon" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M4.665 3.411l2.063 23.166 9.232 3.109 9.313-3.111 2.063-23.164h-22.671zM24.229 7.084l-0.479 5.629-0.015 0.166h-0.562l-11.729 0.016 0.328 3.686h11.422l-0.391 4.563-3.423 1.031-3.349-0.979-0.219-2.571h-2.401l-0.026 0.307-0.307 3.469 5.713 2.536 0.052 0.021 6.229-2.563 0.448-5.197 0.021-0.089-8.583-0.015-0.292-3.661h12.349l0.12-1.307 0.276-3.089v-0.214h-16.088l-0.125 2.354z"
+                      fill="currentColor" />
+                  </svg>
+                  HTML
+                </span>
+                <span>
+                  <svg class="tag-icon" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M4.665 3.411l2.063 23.166 9.232 3.109 9.313-3.111 2.063-23.164h-22.671zM22.083 10.995l-0.193 2.181-6.734 2.839h6.51l-0.62 6.943-5.891 1.932-5.854-1.932-0.37-4.114h2.859l0.188 2.052 3.177 1.032 3.229-1.032 0.344-3.885h-9.964l-0.52-5.639 12.245-0.016 0.125-1.557h-12.682l-0.161-1.813h15.443l-0.129 1.807z"
+                      fill="currentColor" />
+                  </svg>
+                  CSS
+                </span>
+              </div>
+              <div class="project-card__links">
+                <a href="#" class="project-card__link" data-i18n="projectLive">Live →</a>
+                <a href="https://github.com/Red2Dev/Portfolio" class="project-card__link" data-i18n="projectCode">Code →</a>
+              </div>
+            </div>
+          </article>
+
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact reveal" id="contact">
+      <div class="container">
+        <h2 class="section__title" data-i18n="contactTitle">Get In Touch</h2>
+        <p class="contact__intro" data-i18n="contactIntro">
+          Whether you have a project in mind or just want to say hi —
+          feel free to drop a message.
+        </p>
+        <!-- mailto link — opens default email client -->
+        <a href="mailto:red2develop@gmail.com.com" class="btn btn--primary" data-i18n="contactSend">
+          Send Message
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>&copy; 2026 Steven Elorreaga. Built with vanilla everything.</p>
+      <div class="footer__socials">
+        <a href="https://github.com/Red2Dev" aria-label="GitHub">GH</a>
+        <a href="#" aria-label="LinkedIn">LI</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll-to-top -->
+  <a href="#hero" class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</a>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

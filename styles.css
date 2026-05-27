@@ -1,0 +1,802 @@
+/* ============================================================
+   STYLES.CSS — Main stylesheet
+   ============================================================
+   TABLE OF CONTENTS:
+    1.  CSS Variables
+    2.  Reset & Base
+    3.  Utility
+    4.  Buttons
+    5.  Header & Navigation
+    6.  Hero Section + logo.png (DOMINANT)
+    7.  About Section
+    8.  Stack Section (Technologies + Tools)
+    9.  Projects Section
+   10.  Contact Section (mailto)
+   11.  Footer
+   12.  Scroll-to-Top
+   13.  Responsive
+   14.  Scroll Reveal
+   ============================================================ */
+
+
+/* ============================================================
+   1. CSS VARIABLES — change these to customise the whole theme
+   ============================================================ */
+:root {
+  --bg-primary:   #0a0a0a;     /* Deep black background               */
+  --bg-secondary: #111111;     /* Slightly lighter section bg         */
+  --bg-card:      #181818;     /* Card / surface background           */
+  --bg-elevated:  #202020;     /* Hover state                         */
+
+  --accent:       #c0292b;     /* Main red accent                     */
+  --accent-dim:   #8a1c1e;     /* Dimmer red for depth                */
+  --accent-glow:  rgba(192, 41, 43, 0.4); /* Red glow shadow          */
+
+  --text-primary:   #f0f0f0;
+  --text-secondary: #a0a0a0;
+  --text-muted:     #666;
+
+  --border:       #222;
+
+  --max-width:    1120px;
+  --nav-height:   64px;
+  --radius:       12px;
+  --radius-sm:    8px;
+
+  --transition:      0.3s ease;
+  --transition-slow: 0.6s ease;
+}
+
+
+/* ============================================================
+   2. RESET & BASE
+   ============================================================ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height);
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  animation: fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+
+/* ============================================================
+   3. UTILITY
+   ============================================================ */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 100px 0;
+}
+
+.section__title {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 48px;
+  position: relative;
+  display: inline-block;
+}
+
+/* Red underline under section titles */
+.section__title::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: var(--accent);
+  margin-top: 8px;
+  border-radius: 2px;
+}
+
+
+/* ============================================================
+   4. BUTTONS
+   ============================================================ */
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition);
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.btn--primary:hover {
+  background: var(--accent-dim);
+  box-shadow: 0 0 40px var(--accent-glow);
+  transform: translateY(-2px);
+}
+
+
+/* ============================================================
+   5. HEADER & NAVIGATION
+   ============================================================ */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--nav-height);
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  z-index: 1000;
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+/* Brand name */
+.logo {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: none;
+  position: relative;
+  z-index: 2;
+}
+
+/* Navigation */
+.nav__list {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+
+.nav__link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: var(--transition);
+  position: relative;
+}
+
+.nav__link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: var(--transition);
+}
+
+.nav__link:hover {
+  color: var(--text-primary);
+}
+
+.nav__link:hover::after {
+  width: 100%;
+}
+
+/* Language toggle */
+.lang-toggle {
+  background: none;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: inherit;
+  letter-spacing: 0.5px;
+  order: 1;
+}
+
+.lang-toggle:hover {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+/* Hamburger (mobile) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  z-index: 2;
+  order: 2;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text-primary);
+  transition: var(--transition);
+  border-radius: 2px;
+}
+
+
+/* ============================================================
+   6. HERO SECTION + logo.png
+   ============================================================
+   logo.png is the MAIN VISUAL — placed on the left, large,
+   with CSS glow effects for a cinematic look.
+
+   The drop-shadow filter creates a red aura around the image.
+   brightness(1.1) slightly brightens it against the dark bg.
+   The floating animation keeps the image feeling alive.
+   ============================================================ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 64px;
+  width: 100%;
+}
+
+/* ---- logo.png (left — dominant) ---- */
+.wolf-hero {
+  flex-shrink: 0;
+  width: 420px;
+  height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* The <img> tag — styled with cinematic red glow */
+.wolf-hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+
+  /* Cinematic red glow around the wolf image */
+  filter: drop-shadow(0 0 40px var(--accent-glow))
+          drop-shadow(0 0 80px rgba(192, 41, 43, 0.10))
+          brightness(1.1);
+
+  /* Gentle floating animation */
+  animation: wolfFloat 5s ease-in-out infinite;
+}
+
+@keyframes wolfFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+
+/* ---- Text content (right) ---- */
+.hero__content {
+  flex: 1;
+  max-width: 540px;
+  animation: slideUp 0.8s ease forwards;
+  z-index: 2;
+  position: relative;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero__greeting {
+  font-size: 1.1rem;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.hero__name {
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.hero__title {
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.hero__desc {
+  max-width: 480px;
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+  font-size: 1.05rem;
+}
+
+
+/* ============================================================
+   7. ABOUT SECTION
+   ============================================================ */
+.about {
+  background: var(--bg-secondary);
+}
+
+.about__grid {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+}
+
+.about__text {
+  flex: 1;
+}
+
+.about__text p {
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  font-size: 1.05rem;
+}
+
+.about__image {
+  flex-shrink: 0;
+}
+
+.about__image-frame {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 0 40px var(--accent-glow);
+}
+
+.about__image-placeholder {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 2px;
+}
+
+
+/* ============================================================
+   8. STACK SECTION (Technologies + Tools)
+   ============================================================ */
+.stack__group {
+  margin-bottom: 48px;
+}
+
+.stack__group:last-child {
+  margin-bottom: 0;
+}
+
+/* Sub-section title with red left border */
+.stack__subtitle {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+}
+
+.stack__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* Tools group only has 2 items */
+.stack__group:last-child .stack__grid {
+  grid-template-columns: repeat(2, 200px);
+  justify-content: start;
+}
+
+/* Individual card */
+.stack-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.stack-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 24px var(--accent-glow);
+  transform: translateY(-4px);
+}
+
+/* Stack card icon — Bootstrap Icons in a circular badge */
+.stack-card__icon {
+  font-size: 1.6rem;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  filter: drop-shadow(0 0 8px var(--accent-glow));
+  flex-shrink: 0;
+  font-style: normal;
+}
+
+.stack-card__label {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+
+/* ============================================================
+   9. PROJECTS SECTION
+   ============================================================ */
+.projects {
+  background: var(--bg-secondary);
+}
+
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 40px rgba(192, 41, 43, 0.15);
+}
+
+.project-card__thumb {
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+}
+
+.project-card__placeholder {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.project-card__body {
+  padding: 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card__title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.project-card__desc {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.project-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.project-card__tags span {
+  font-size: 0.75rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: var(--bg-elevated);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Bootstrap Icon inside project tag pills */
+.project-card__tags span .bi {
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.project-card__links {
+  display: flex;
+  gap: 20px;
+}
+
+.project-card__link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.project-card__link:hover {
+  color: var(--accent);
+}
+
+
+/* ============================================================
+   10. CONTACT SECTION — mailto link only
+   ============================================================ */
+.contact__intro {
+  color: var(--text-secondary);
+  margin-bottom: 40px;
+  max-width: 480px;
+}
+
+
+/* ============================================================
+   11. FOOTER
+   ============================================================ */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 0;
+}
+
+.footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer p {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.footer__socials {
+  display: flex;
+  gap: 16px;
+}
+
+.footer__socials a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.footer__socials a:hover {
+  color: var(--accent);
+}
+
+
+/* ============================================================
+   12. SCROLL-TO-TOP
+   ============================================================ */
+.scroll-top {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  box-shadow: 0 0 20px var(--accent-glow);
+  transition: var(--transition);
+  z-index: 900;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.scroll-top.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.scroll-top:hover {
+  background: var(--accent-dim);
+  transform: translateY(-3px);
+  box-shadow: 0 0 32px var(--accent-glow);
+}
+
+
+/* ============================================================
+   13. RESPONSIVE
+   ============================================================ */
+
+/* Tablets */
+@media (max-width: 1000px) {
+  .hero__inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero__content {
+    max-width: 100%;
+  }
+
+  .hero__desc {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero__name { font-size: 2.5rem; }
+  .hero__title { font-size: 1.4rem; }
+
+  .wolf-hero {
+    width: 300px;
+    height: 300px;
+  }
+
+  .about__grid {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .stack__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stack__group:last-child .stack__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .projects__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section__title::after {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .footer__inner {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .nav {
+    position: absolute;
+    top: var(--nav-height);
+    left: 0;
+    width: 100%;
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    max-height: 0;
+    opacity: 0;
+    visibility: hidden;
+    overflow: hidden;
+    transition: var(--transition);
+  }
+
+  .nav__list {
+    flex-direction: column;
+    padding: 24px;
+    gap: 20px;
+  }
+
+  .nav.active {
+    max-height: 400px;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .hero__name { font-size: 2rem; }
+  .hero__title { font-size: 1.2rem; }
+
+  .wolf-hero {
+    width: 220px;
+    height: 220px;
+  }
+
+  .stack__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stack__group:last-child .stack__grid {
+    grid-template-columns: 1fr;
+    justify-content: center;
+  }
+
+  .section { padding: 64px 0; }
+
+  .lang-toggle {
+    font-size: 0.7rem;
+    padding: 3px 10px;
+  }
+}
+
+
+/* ============================================================
+   14. SCROLL REVEAL
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
